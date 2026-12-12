@@ -15,6 +15,29 @@ a:focus-visible{outline:2px solid #ffffff;outline-offset:4px;border-radius:12px}
 .play{transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s cubic-bezier(.2,.7,.2,1)}.reel:hover .play{transform:scale(1.08);background:rgba(255,255,255,.16)}
 .ava{transition:transform .3s cubic-bezier(.2,.7,.2,1)}.cta{transition:transform .2s cubic-bezier(.2,.7,.2,1)}.cta:hover{transform:translateY(-2px)}.client:hover .ava{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play,.ava,.cta{transition:none}}
+.vthumb{position:relative;padding:0;border:0;overflow:hidden;cursor:pointer;margin-inline:auto;font:inherit}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.vthumb:hover img{transform:scale(1.03)}
+.vthumb:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.vplay{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(28,28,30,.45);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s}
+.vthumb:hover .vplay{transform:scale(1.08);background:rgba(28,28,30,.6)}
+.lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:rgba(12,12,13,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.lb.open{opacity:1;pointer-events:auto}
+.lb video{display:block;height:min(88vh,1280px);height:min(88svh,1280px);aspect-ratio:9/16;max-width:100%;object-fit:contain;border-radius:20px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.96);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.lb.open video{transform:none}
+.lb-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-close:hover{background:rgba(255,255,255,.16)}
+video:fullscreen{object-fit:contain}
+body.lock{overflow:hidden}
+@media (max-width:600px){
+.vthumb{flex:0 0 auto!important;width:min(300px,78vw)!important}
+#reel{justify-content:center}
+.lb{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.lb video{height:auto;width:100%;max-height:calc(100svh - 96px);border-radius:16px}
+.lb-close{top:max(10px,env(safe-area-inset-top));right:10px}
+article{padding:20px!important;border-radius:20px!important}
+}
+@media (prefers-reduced-motion:reduce){.lb,.lb video,.vthumb img{transition:none}}
 </style>
 </head>
 <body>
@@ -48,7 +71,7 @@ a:focus-visible{outline:2px solid #ffffff;outline-offset:4px;border-radius:12px}
 </header>
 
 <section id="reel" style="padding: 32px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px">
-<video src="assets/intro.mp4" poster="assets/intro.jpg" controls playsinline preload="metadata" aria-label="Видеовизитка Димы" style="flex: 0 1 320px; width: 320px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; object-fit: cover; display: block"></video>
+<button class="vthumb" type="button" data-src="assets/intro.mp4" data-poster="assets/intro.jpg" aria-label="Смотреть: Видеовизитка Димы" style="flex: 0 1 320px; width: 320px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; display: block"><img src="assets/intro.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"></path></svg></span></button>
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0 0 8px; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em">Пара слов о том, как<br>я работаю</h2>
 <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #a1a1a6; text-wrap: pretty">Включите видео слева - в нём коротко рассказываю о себе и своём подходе к монтажу.</p>
@@ -61,7 +84,7 @@ a:focus-visible{outline:2px solid #ffffff;outline-offset:4px;border-radius:12px}
 <h2 style="margin: 0 0 16px; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em">Кейсы и отзывы</h2>
 
 <article style="padding: clamp(24px, 3vw, 48px); border-radius: 24px; background: #262628; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">
-<video src="assets/max.mp4" poster="assets/max.jpg" controls playsinline preload="metadata" aria-label="Ролик для Max Rydada" style="flex: 0 1 300px; width: 300px; max-width: 100%; margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; object-fit: cover; display: block"></video>
+<button class="vthumb" type="button" data-src="assets/max.mp4" data-poster="assets/max.jpg" aria-label="Смотреть: Ролик для Max Rydada" style="flex: 0 1 300px; width: 300px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; display: block"><img src="assets/max.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"></path></svg></span></button>
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; align-items: center; gap: 16px; flex: 0 0 auto">
 <div style="width: 64px; height: 64px; border-radius: 50%; background: #3a3a3c; border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; font-weight: 600; color: #c7c7cc">M</div>
@@ -73,7 +96,7 @@ a:focus-visible{outline:2px solid #ffffff;outline-offset:4px;border-radius:12px}
 </article>
 
 <article style="padding: clamp(24px, 3vw, 48px); border-radius: 24px; background: #262628; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">
-<video src="assets/gbr.mp4" poster="assets/gbr.jpg" controls playsinline preload="metadata" aria-label="Ролик для Роман GBR" style="flex: 0 1 300px; width: 300px; max-width: 100%; margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; object-fit: cover; display: block"></video>
+<button class="vthumb" type="button" data-src="assets/gbr.mp4" data-poster="assets/gbr.jpg" aria-label="Смотреть: Ролик для Роман GBR" style="flex: 0 1 300px; width: 300px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; display: block"><img src="assets/gbr.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"></path></svg></span></button>
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; align-items: center; gap: 16px; flex: 0 0 auto">
 <div style="width: 64px; height: 64px; border-radius: 50%; background: #3a3a3c; border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; font-weight: 600; color: #c7c7cc">R</div>
@@ -85,7 +108,7 @@ a:focus-visible{outline:2px solid #ffffff;outline-offset:4px;border-radius:12px}
 </article>
 
 <article style="padding: clamp(24px, 3vw, 48px); border-radius: 24px; background: #262628; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">
-<video src="assets/saeed.mp4" poster="assets/saeed.jpg" controls playsinline preload="metadata" aria-label="Ролик для Saeed.reels" style="flex: 0 1 300px; width: 300px; max-width: 100%; margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; object-fit: cover; display: block"></video>
+<button class="vthumb" type="button" data-src="assets/saeed.mp4" data-poster="assets/saeed.jpg" aria-label="Смотреть: Ролик для Saeed.reels" style="flex: 0 1 300px; width: 300px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; display: block"><img src="assets/saeed.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"></path></svg></span></button>
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; align-items: center; gap: 16px; flex: 0 0 auto">
 <div style="width: 64px; height: 64px; border-radius: 50%; background: #3a3a3c; border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; font-weight: 600; color: #c7c7cc">S</div>
@@ -110,8 +133,30 @@ a:focus-visible{outline:2px solid #ffffff;outline-offset:4px;border-radius:12px}
 
 </div>
 </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр видео" aria-hidden="true">
+<button class="lb-close" type="button" id="lbClose" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<video id="lbVideo" controls playsinline controlslist="nofullscreen nodownload" disablepictureinpicture></video>
+</div>
 <script>
 {
+  const lb = document.getElementById('lb'), lbv = document.getElementById('lbVideo');
+  let lastBtn = null;
+  const openLb = (btn) => {
+    lastBtn = btn;
+    lbv.poster = btn.dataset.poster; lbv.src = btn.dataset.src;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
+    lbv.play().catch(() => {});
+    document.getElementById('lbClose').focus();
+  };
+  const closeLb = () => {
+    lbv.pause(); lbv.removeAttribute('src'); lbv.load();
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock');
+    if (lastBtn) lastBtn.focus();
+  };
+  document.querySelectorAll('.vthumb').forEach((b) => b.addEventListener('click', () => openLb(b)));
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href^="#"]');
